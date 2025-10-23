@@ -1,0 +1,72 @@
+﻿@model JosselynGuevara_AdrianFreire_MVC_Pokemon.Models.Pokemon
+
+@{
+    ViewBag.Title = "Eliminar Pokémon";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0">
+        <div class="card-header text-white text-center" style="background-color: #dc3545;">
+            <h2 class="fw-bold mb-0">Eliminar Pokémon</h2>
+        </div>
+
+        <div class="card-body bg-light">
+            <div class="text-center mb-4">
+                <h4 class="text-danger fw-semibold">¿Estás segura de que deseas eliminar este Pokémon?</h4>
+                <p class="text-secondary">Esta acción no se puede deshacer.</p>
+                <hr />
+            </div>
+
+            <dl class="row">
+                <dt class="col-sm-4 text-end fw-semibold text-secondary">
+                    @Html.DisplayNameFor(model => model.Entrenador.NombreEntrenador)
+                </dt>
+                <dd class="col-sm-8 text-dark">
+                    @Html.DisplayFor(model => model.Entrenador.NombreEntrenador)
+                </dd>
+
+                <dt class="col-sm-4 text-end fw-semibold text-secondary">
+                    @Html.DisplayNameFor(model => model.Nombre)
+                </dt>
+                <dd class="col-sm-8 text-dark">
+                    @Html.DisplayFor(model => model.Nombre)
+                </dd>
+
+                <dt class="col-sm-4 text-end fw-semibold text-secondary">
+                    @Html.DisplayNameFor(model => model.Tipo)
+                </dt>
+                <dd class="col-sm-8 text-dark">
+                    @Html.DisplayFor(model => model.Tipo)
+                </dd>
+
+                <dt class="col-sm-4 text-end fw-semibold text-secondary">
+                    @Html.DisplayNameFor(model => model.NivelPoder)
+                </dt>
+                <dd class="col-sm-8 text-dark">
+                    @Html.DisplayFor(model => model.NivelPoder)
+                </dd>
+
+                <dt class="col-sm-4 text-end fw-semibold text-secondary">
+                    @Html.DisplayNameFor(model => model.Habilidad)
+                </dt>
+                <dd class="col-sm-8 text-dark">
+                    @Html.DisplayFor(model => model.Habilidad)
+                </dd>
+            </dl>
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="d-flex justify-content-center gap-3 mt-4">
+                    <button type="submit" class="btn text-white px-4" style="background-color: #dc3545;">
+                        <i class="bi bi-trash3"></i> Eliminar
+                    </button>
+                    <a href="@Url.Action("Index")" class="btn btn-outline-secondary px-4">
+                        <i class="bi bi-arrow-left"></i> Cancelar
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
